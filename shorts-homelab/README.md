@@ -52,6 +52,27 @@ node render.js part1                                # render penuh → out/
 Preview interaktif: jalankan `python3 -m http.server 8000` di folder ini, lalu buka
 `http://localhost:8000/video.html?ep=part1` (seek bar + audio).
 
+## Ganti TTS dengan suaramu sendiri (disarankan sebelum monetisasi)
+
+1. Buka [`episodes/REKAM_SUARA_part1.md`](episodes/REKAM_SUARA_part1.md) di HP. Isinya 19 baris, satu file per baris.
+2. Rekam dengan aplikasi perekam bawaan HP. Beri nama file persis seperti kolom *File* (mis. `00_hook_0.m4a`).
+3. Pindahkan ke laptop, lalu render:
+
+```bash
+# [HOST-KALI]
+mkdir -p takes/part1 && cp ~/Downloads/0*_*.m4a takes/part1/
+python3 build_audio.py episodes/part1.json --takes takes/part1
+python3 qa_asr.py build/part1 --whisper-dir models/sherpa-onnx-whisper-small   # opsional: cek artikulasi
+node render.js part1
+```
+
+Baris yang belum direkam otomatis memakai TTS, jadi kamu bisa merekam bertahap. Caption, animasi, dan SFX
+menyesuaikan durasi rekamanmu karena semuanya dihitung dari audio. Hening di awal/akhir rekaman dipangkas
+otomatis, dan dengung/desis ringan diredam (`highpass` + `afftdn`).
+
+`takes/` sengaja ada di `.gitignore`. Rekaman suara bersih per kalimat adalah bahan ideal untuk **voice cloning**.
+Kalau repo ini publik, siapa pun bisa melatih tiruan suaramu untuk penipuan ("ini aku, transfer dulu").
+
 ## Membuat Part 2
 
 1. Salin `episodes/part1.json` → `episodes/part2.json`, lalu ubah `part`, `lines`, dan `cues`.

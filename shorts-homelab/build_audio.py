@@ -157,6 +157,40 @@ class TTS:
         return trim(x)
 
 
+# ─────────────────────────────── rekaman suara sendiri ───────────────────────────────
+TAKE_EXT = {'.wav', '.m4a', '.mp3', '.ogg', '.opus', '.flac', '.aac'}
+
+
+def load_take(path):
+    """Decode rekaman (format apa pun yang dikenal ffmpeg, mis. m4a dari perekam HP) → mono 44.1 kHz.
+    highpass membuang dengung AC/kipas, afftdn meredam desis latar ringan."""
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-i', str(path), '-ac', '1', '-ar', str(SR),
+                        '-af', 'highpass=f=70,afftdn=nf=-25', '-f', 'f32le', '-'], capture_output=True)
+    if r.returncode or not r.stdout:
+        sys.exit(f'gagal membaca rekaman {path}: {r.stderr.decode(errors="ignore")[-400:]}')
+    x = np.frombuffer(r.stdout, np.float32).copy()
+    x = trim(x, rel_db=-32, pad=0.05)          # ambang lebih tinggi: noise floor mic HP > TTS
+    return (x / (np.abs(x).max() + 1e-9) * 0.9).astype(np.float32)
+
+
+def write_teleprompter(path, ep_name, manifest):
+    rows = '\n'.join(f"| `{m['file'][:-4]}` | {m['text']} | {m['dur']:.1f} s | {m['source']} |" for m in manifest)
+    path.write_text(f"""# Naskah rekaman suara: {ep_name}
+
+Rekam **satu file per baris**, beri nama persis seperti kolom *File* (ekstensi bebas: .m4a/.wav/.mp3).
+Simpan semuanya di satu folder, lalu jalankan:
+`python3 build_audio.py episodes/{ep_name}.json --takes takes/{ep_name}`
+
+Tips: ruangan kecil berisi kain (lemari baju) meredam gema · jarak HP ±15 cm, agak menyamping dari mulut ·
+bicara 10–20% lebih cepat dari ngobrol biasa · rekam 2–3 kali, simpan yang paling berenergi.
+Durasi TTS hanya acuan; timing caption, animasi, dan SFX menyesuaikan durasi rekamanmu otomatis.
+
+| File | Ucapkan | Durasi TTS | Sumber saat ini |
+|---|---|---|---|
+{rows}
+""", encoding='utf-8')
+
+
 # ─────────────────────────────── sintesis SFX ───────────────────────────────
 def tt(d):
     return np.arange(int(d * SR)) / SR
@@ -493,6 +527,9 @@ def main():
     ap.add_argument('episode')
     ap.add_argument('--voice-dir', default=str(ROOT / 'models' / 'vits-piper-id_ID-news_tts-medium'))
     ap.add_argument('--out', default=None)
+    ap.add_argument('--takes', default=None,
+                    help='folder rekaman suaramu sendiri: <NN>_<scene>_<baris>.(wav|m4a|mp3|ogg|opus|flac). '
+                         'Baris tanpa rekaman otomatis pakai TTS.')
     a = ap.parse_args()
 
     ep_path = Path(a.episode)
@@ -500,7 +537,10 @@ def main():
     out = Path(a.out) if a.out else ROOT / 'build' / ep_path.stem
     (out / 'lines').mkdir(parents=True, exist_ok=True)
     V, lex = ep['voice'], ep.get('lexicon', {})
-    tts = TTS(a.voice_dir, V, ROOT / 'build' / '.tts-cache')
+    tts = None  # dimuat hanya jika ada baris yang belum direkam
+    takes = Path(a.takes) if a.takes else None
+    if takes and not takes.is_dir():
+        sys.exit(f'folder --takes tidak ditemukan: {takes}')
 
     voice = np.zeros(int(400 * SR), np.float32)
     scenes, cursor, manifest = [], 0.0, []
@@ -517,11 +557,18 @@ def main():
             toks = tokenize(line, lex)
             # "..." membuat Piper berhalusinasi (terdeteksi lewat qa_asr.py) → ganti titik untuk TTS saja
             spoken = ' '.join(t['spoken'] for t in toks).replace('...', '.').replace('…', '.')
-            x = tts.say(spoken)
+            name = f'{si:02d}_{sc["id"]}_{li}'
+            take = next((p for p in sorted(takes.glob(name + '.*')) if p.suffix.lower() in TAKE_EXT), None) if takes else None
+            if take:
+                x, source = load_take(take), 'rekaman'
+            else:
+                if tts is None:
+                    tts = TTS(a.voice_dir, V, ROOT / 'build' / '.tts-cache')
+                x, source = tts.say(spoken), 'tts'
             dur = len(x) / SR
             place(voice, x, st)
-            sf.write(out / 'lines' / f'{si:02d}_{sc["id"]}_{li}.wav', x, SR)
-            manifest.append(dict(file=f'{si:02d}_{sc["id"]}_{li}.wav', text=line, spoken=spoken))
+            sf.write(out / 'lines' / f'{name}.wav', x, SR)
+            manifest.append(dict(file=f'{name}.wav', text=line, spoken=spoken, source=source, dur=round(dur, 2)))
             for tk, (w0, w1) in zip(toks, align(toks, dur, find_gaps(x))):
                 words.append(dict(text=tk['text'], core=tk['core'], start=round(st + w0, 3),
                                   end=round(st + w1, 3), line=li, brk=tk['brk']))
@@ -638,6 +685,9 @@ def main():
     (out / 'timeline.json').write_text(js, encoding='utf-8')
     (out / 'timeline.js').write_text('window.TIMELINE = ' + js + ';\n', encoding='utf-8')
     (out / 'lines' / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding='utf-8')
+    write_teleprompter(out / 'REKAM_SUARA.md', ep_path.stem, manifest)
+    n_take = sum(m['source'] == 'rekaman' for m in manifest)
+    print(f'suara: {n_take} baris rekamanmu, {len(manifest) - n_take} baris TTS  → naskah rekaman: {out / "REKAM_SUARA.md"}')
     (out / 'voice_raw.wav').unlink()
 
     print(f'durasi: {T:.2f}s | scene: {len(scenes)} | halaman caption: {len(page_out)} | '

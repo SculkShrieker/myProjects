@@ -3,3 +3,5 @@ models/
 models_link
 node_modules/
 __pycache__/
+# rekaman suara pribadi: data biometrik, jangan di-commit (risiko voice cloning)
+takes/
