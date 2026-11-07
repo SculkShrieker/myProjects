@@ -1,0 +1,6 @@
+numpy==2.5.3
+scipy==1.18.1
+soundfile==0.14.0
+piper-tts==1.8.0
+# opsional, hanya untuk qa_asr.py (QA pelafalan pakai Whisper)
+sherpa-onnx==2.0.1

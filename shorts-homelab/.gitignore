@@ -1,0 +1,5 @@
+build/
+models/
+models_link
+node_modules/
+__pycache__/
