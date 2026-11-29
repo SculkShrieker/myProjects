@@ -1,0 +1,14 @@
+{
+  "name": "shorts-homelab",
+  "private": true,
+  "description": "Pipeline video Shorts/Reels 'Homelab dari Nol': naskah JSON → TTS → animasi Canvas → MP4",
+  "scripts": {
+    "audio": "python3 build_audio.py episodes/part1.json",
+    "qa": "python3 qa_asr.py build/part1 --whisper-dir models/sherpa-onnx-whisper-small",
+    "render": "node render.js part1",
+    "stills": "node render.js part1 --stills 1,10,25,40,55,70"
+  },
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

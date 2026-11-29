@@ -1,0 +1,386 @@
+{
+  "series": "HOMELAB DARI NOL",
+  "part": 1,
+  "title": "Membangun Markas Hacker dari Laptop + HP",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": {
+    "model": "id_ID-news_tts-medium",
+    "length_scale": 0.86,
+    "noise_scale": 0.6,
+    "noise_w_scale": 0.75,
+    "lead_in": 0.25,
+    "scene_head": 0.08,
+    "sentence_gap": 0.14,
+    "scene_tail": 0.26
+  },
+  "music": {
+    "bpm": 104
+  },
+  "lexicon": {
+    "HP": "hapé",
+    "Termux": "termuks",
+    "Linux": "linuks",
+    "VirtualBox": "virtual boks",
+    "Metasploitable": "metasploitebel",
+    "Host-Only": "host onli",
+    "WiFi": "waifai",
+    "8GB": "delapan giga",
+    "16GB": "enam belas giga",
+    "16GB-mu": "enam belas gigamu",
+    "PC": "pi si",
+    "RAM-nya": "ramnya",
+    "Proxmox": "proksmoks",
+    "lab-mu": "labmu",
+    "pfSense": "pi ef sens",
+    "firewall": "fayerwol",
+    "malware": "malwer",
+    "defender": "difender",
+    "Follow": "folo",
+    "2": "dua",
+    "RAM": "ram",
+    "hacker": "hekker",
+    "markas": "marrkas"
+  },
+  "levels": [
+    {
+      "n": 1,
+      "icon": "📱",
+      "title": "Terminal Saku"
+    },
+    {
+      "n": 2,
+      "icon": "💻",
+      "title": "Virtualisasi"
+    },
+    {
+      "n": 3,
+      "icon": "🐉",
+      "title": "Lab Terisolasi"
+    },
+    {
+      "n": 4,
+      "icon": "🖥️",
+      "title": "Server Homelab"
+    },
+    {
+      "n": 5,
+      "icon": "🧱",
+      "title": "Segmentasi Jaringan"
+    },
+    {
+      "n": 6,
+      "icon": "👁️",
+      "title": "Mata Defender"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "mood": "hype",
+      "lines": [
+        "Kamu cuma punya satu laptop dan satu HP.",
+        "Dari sini, kamu membangun markas hacker kamu sendiri."
+      ],
+      "cues": {
+        "hooktext": {
+          "at": "start",
+          "sfx": "stamp"
+        },
+        "laptop": {
+          "at": "@laptop-0.2",
+          "sfx": "thud"
+        },
+        "phone": {
+          "at": "@HP-0.2",
+          "sfx": "thud"
+        },
+        "base": {
+          "at": "@markas-0.1",
+          "sfx": "scan"
+        }
+      }
+    },
+    {
+      "id": "termux",
+      "mood": "hype",
+      "level": 1,
+      "tail": 0.72,
+      "lines": [
+        "Pertama, kamu pasang Termux di HP.",
+        "Jadilah terminal Linux pertama di sakumu."
+      ],
+      "cues": {
+        "type": {
+          "at": "@Termux",
+          "sfx": "type:2.4"
+        },
+        "fdroid": {
+          "at": "@Jadilah",
+          "sfx": "pop"
+        },
+        "lvlup": {
+          "at": "end-0.75",
+          "sfx": "levelup"
+        }
+      }
+    },
+    {
+      "id": "vbox",
+      "mood": "hype",
+      "level": 2,
+      "tail": 0.72,
+      "lines": [
+        "Lalu di laptop, kamu pasang VirtualBox: satu laptop, banyak komputer virtual."
+      ],
+      "cues": {
+        "box": {
+          "at": "@VirtualBox-0.1",
+          "sfx": "thud"
+        },
+        "vms": {
+          "at": "@banyak-0.1",
+          "sfx": "pop3"
+        },
+        "lvlup": {
+          "at": "end-0.75",
+          "sfx": "levelup"
+        }
+      }
+    },
+    {
+      "id": "pickos",
+      "mood": "hype",
+      "lines": [
+        "Kamu pilih penghuninya: Kali Linux sebagai penyerang, Metasploitable sebagai korban yang sengaja rentan."
+      ],
+      "cues": {
+        "header": {
+          "at": "start+0.05",
+          "sfx": "pop"
+        },
+        "kali": {
+          "at": "@Kali-0.15",
+          "sfx": "swipe"
+        },
+        "meta": {
+          "at": "@Metasploitable-0.15",
+          "sfx": "swipe"
+        },
+        "vs": {
+          "at": "@korban",
+          "sfx": "stamp"
+        }
+      }
+    },
+    {
+      "id": "hostonly",
+      "mood": "hype",
+      "level": 3,
+      "tail": 0.72,
+      "lines": [
+        "Jaringannya kamu kunci di Host-Only, jadilah lab pertamamu yang terisolasi dari WiFi."
+      ],
+      "cues": {
+        "lock": {
+          "at": "@kunci",
+          "sfx": "lock"
+        },
+        "block": {
+          "at": "@terisolasi",
+          "sfx": "zap"
+        },
+        "lvlup": {
+          "at": "end-0.75",
+          "sfx": "levelup"
+        }
+      }
+    },
+    {
+      "id": "ramfull",
+      "mood": "problem",
+      "lines": [
+        "Tapi begitu Kali dan target menyala, laptopmu langsung panas dan lambat.",
+        "RAM 8GB habis."
+      ],
+      "cues": {
+        "seg1": {
+          "at": "start+0.15",
+          "sfx": "blip:0"
+        },
+        "seg2": {
+          "at": "@Kali",
+          "sfx": "blip:1"
+        },
+        "seg3": {
+          "at": "@target",
+          "sfx": "blip:2"
+        },
+        "seg4": {
+          "at": "@panas",
+          "sfx": "blip:3"
+        },
+        "full": {
+          "at": "@habis",
+          "sfx": "error"
+        },
+        "alarm": {
+          "at": "@habis+0.4",
+          "sfx": "alarm"
+        }
+      }
+    },
+    {
+      "id": "minipc",
+      "mood": "hype",
+      "level": 4,
+      "tail": 0.72,
+      "lines": [
+        "Karena RAM tidak cukup, kamu memutuskan membeli mini PC bekas.",
+        "Kamu tambah RAM-nya jadi 16GB, lalu pasang Proxmox."
+      ],
+      "cues": {
+        "banner": {
+          "at": "start",
+          "sfx": "type:1.1"
+        },
+        "mini": {
+          "at": "@mini-0.15",
+          "sfx": "thud"
+        },
+        "ram": {
+          "at": "@tambah-0.1",
+          "sfx": "lock"
+        },
+        "proxmox": {
+          "at": "@Proxmox-0.1",
+          "sfx": "pop"
+        },
+        "lvlup": {
+          "at": "end-0.75",
+          "sfx": "levelup"
+        }
+      }
+    },
+    {
+      "id": "flatnet",
+      "mood": "problem",
+      "lines": [
+        "Masalah baru: lab-mu satu jaringan dengan HP keluargamu.",
+        "Satu malware lepas, semuanya kena."
+      ],
+      "cues": {
+        "title": {
+          "at": "start+0.05",
+          "sfx": "glitch"
+        },
+        "malware": {
+          "at": "@malware-0.1",
+          "sfx": "glitch"
+        },
+        "infect": {
+          "at": "@semuanya",
+          "sfx": "alarm"
+        }
+      }
+    },
+    {
+      "id": "firewall",
+      "mood": "hype",
+      "level": 5,
+      "tail": 1.0,
+      "lines": [
+        "Kamu pun memasang pfSense sebagai firewall, dan memisahkan jaringan rumah dari jaringan lab."
+      ],
+      "cues": {
+        "wall": {
+          "at": "@pfSense-0.1",
+          "sfx": "rumble"
+        },
+        "bounce": {
+          "at": "@memisahkan",
+          "sfx": "zap"
+        },
+        "allow": {
+          "at": "@rumah+0.15",
+          "sfx": "ding"
+        },
+        "lvlup": {
+          "at": "end-0.75",
+          "sfx": "levelup"
+        }
+      }
+    },
+    {
+      "id": "siem",
+      "mood": "hype",
+      "level": 6,
+      "tail": 0.85,
+      "lines": [
+        "Kamu mulai menyerang, tapi buta pada jejakmu sendiri.",
+        "Maka kamu pasang Wazuh, untuk melihat seranganmu dari mata defender."
+      ],
+      "cues": {
+        "attack": {
+          "at": "start+0.1",
+          "sfx": "zap"
+        },
+        "steps": {
+          "at": "@jejakmu",
+          "sfx": "blip:1"
+        },
+        "wazuh": {
+          "at": "@Wazuh-0.1",
+          "sfx": "whoosh"
+        },
+        "a1": {
+          "at": "@melihat",
+          "sfx": "pop"
+        },
+        "a2": {
+          "at": "@seranganmu",
+          "sfx": "pop"
+        },
+        "a3": {
+          "at": "@mata",
+          "sfx": "pop"
+        },
+        "lvlup": {
+          "at": "end-0.75",
+          "sfx": "levelup"
+        }
+      }
+    },
+    {
+      "id": "cliff",
+      "mood": "hype",
+      "tail": 2.1,
+      "lines": [
+        {
+          "text": "Tapi RAM 16GB-mu...",
+          "pause_after": 0.5
+        },
+        {
+          "text": "penuh lagi.",
+          "pause_after": 0.65
+        },
+        "Follow untuk part 2."
+      ],
+      "cues": {
+        "fill": {
+          "at": "start+0.05",
+          "sfx": "blip:0"
+        },
+        "penuh": {
+          "at": "@penuh-0.05",
+          "sfx": "powerdown"
+        },
+        "part2": {
+          "at": "@Follow-0.08",
+          "sfx": "hit"
+        }
+      }
+    }
+  ]
+}

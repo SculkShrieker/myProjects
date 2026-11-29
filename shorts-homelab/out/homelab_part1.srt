@@ -1,0 +1,75 @@
+1
+00:00:00,250 --> 00:00:03,120
+Kamu cuma punya satu laptop dan satu HP.
+
+2
+00:00:03,140 --> 00:00:06,587
+Dari sini, kamu membangun markas hacker kamu sendiri.
+
+3
+00:00:06,727 --> 00:00:09,226
+Pertama, kamu pasang Termux di HP.
+
+4
+00:00:09,246 --> 00:00:12,001
+Jadilah terminal Linux pertama di sakumu.
+
+5
+00:00:12,601 --> 00:00:17,732
+Lalu di laptop, kamu pasang VirtualBox: satu laptop, banyak komputer virtual.
+
+6
+00:00:18,332 --> 00:00:24,827
+Kamu pilih penghuninya: Kali Linux sebagai penyerang, Metasploitable sebagai korban yang sengaja rentan.
+
+7
+00:00:24,967 --> 00:00:30,761
+Jaringannya kamu kunci di Host-Only, jadilah lab pertamamu yang terisolasi dari WiFi.
+
+8
+00:00:31,361 --> 00:00:35,751
+Tapi begitu Kali dan target menyala, laptopmu langsung panas dan lambat.
+
+9
+00:00:35,771 --> 00:00:37,568
+RAM 8GB habis.
+
+10
+00:00:37,708 --> 00:00:41,863
+Karena RAM tidak cukup, kamu memutuskan membeli mini PC bekas.
+
+11
+00:00:41,883 --> 00:00:46,170
+Kamu tambah RAM-nya jadi 16GB, lalu pasang Proxmox.
+
+12
+00:00:46,770 --> 00:00:50,282
+Masalah baru: lab-mu satu jaringan dengan HP keluargamu.
+
+13
+00:00:50,302 --> 00:00:52,676
+Satu malware lepas, semuanya kena.
+
+14
+00:00:52,816 --> 00:00:58,644
+Kamu pun memasang pfSense sebagai firewall, dan memisahkan jaringan rumah dari jaringan lab.
+
+15
+00:00:59,524 --> 00:01:03,092
+Kamu mulai menyerang, tapi buta pada jejakmu sendiri.
+
+16
+00:01:03,112 --> 00:01:07,363
+Maka kamu pasang Wazuh, untuk melihat seranganmu dari mata defender.
+
+17
+00:01:08,093 --> 00:01:09,991
+Tapi RAM 16GB-mu...
+
+18
+00:01:10,291 --> 00:01:11,407
+penuh lagi.
+
+19
+00:01:11,857 --> 00:01:13,439
+Follow untuk part 2.
